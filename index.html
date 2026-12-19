@@ -187,6 +187,15 @@ nav a:hover{color:var(--gold2)}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--mute);margin-top:22px}
 
+/* collection: cover header + model cards */
+#collection .chead{position:relative;padding:clamp(34px,6vw,72px) clamp(18px,4vw,48px);border:1px solid var(--line);overflow:hidden;isolation:isolate}
+#collection .chead::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 75% at 50% 50%,rgba(16,14,13,.82),rgba(16,14,13,.45) 80%),linear-gradient(180deg,rgba(16,14,13,.25),rgba(16,14,13,.7)),url(img/cover-wide.jpg) 50% 40%/cover no-repeat}
+#collection .chead .lede{color:#e9dfd2}
+.card .ph.look{background:radial-gradient(ellipse 75% 65% at 50% 32%,#45362b,#1d1814 78%)}
+.card .ph.look>img{object-fit:contain;object-position:50% 100%;padding-top:14px}
+.lthumb{position:absolute;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;overflow:hidden;border:1.5px solid var(--gold2);box-shadow:0 6px 16px rgba(0,0,0,.6);z-index:1}
+.card .ph .lthumb img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;padding:0}
+
 /* banner slider */
 #looks{padding:clamp(28px,5vw,64px) clamp(16px,4vw,48px) 0;background:var(--bg)}
 .lb{position:relative;max-width:1240px;margin:0 auto;aspect-ratio:1344/756;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45);touch-action:pan-y}
@@ -442,7 +451,7 @@ dialog .acts .btn{flex:1}
 <div class="ribbon" aria-hidden="true"><div class="rtrack"><span>Elegance in Every Fold</span><i>✦</i><span>Fourteen Timeless Shades</span><i>✦</i><span>Fine Georgette</span><i>✦</i><span>Gift-Wrapped Bundles</span><i>✦</i><span>Cash on Delivery</span><i>✦</i><span>Modesty Never Goes Out of Style</span><i>✦</i><span>Elegance in Every Fold</span><i>✦</i><span>Fourteen Timeless Shades</span><i>✦</i><span>Fine Georgette</span><i>✦</i><span>Gift-Wrapped Bundles</span><i>✦</i><span>Cash on Delivery</span><i>✦</i><span>Modesty Never Goes Out of Style</span><i>✦</i></div></div>
 
 <section id="looks" aria-label="Our scarf collections">
-  <div class="lb" id="lb"><a class="lbs on" href="#fabrics" data-lf="lustre-steen-georgette" aria-label="Explore Lustre Steen Georgette"><img src="img/banners/lustre-steen-georgette.jpg" alt="Lustre Steen Georgette, the luxury scarf collection: two women in cream-gold and emerald lustre scarves on a sunlit terrace" ></a><a class="lbs" href="#fabrics" data-lf="plain-georgette" aria-label="Explore Plain Georgette"><img src="img/banners/plain-georgette.jpg" alt="Plain Georgette, the essential collection: soft georgette scarves in rose, sage, rust, cream, lilac, olive and navy draped over stone" loading="lazy"></a><a class="lbs" href="#fabrics" data-lf="textured-georgette" aria-label="Explore Textured Georgette"><img src="img/banners/textured-georgette.jpg" alt="Textured Georgette, lightweight and crinkled: scarves in earthy shades on a brass rail" loading="lazy"></a><a class="lbs" href="#fabrics" data-lf="glitter-georgette" aria-label="Explore Glitter Georgette"><img src="img/banners/glitter-georgette.jpg" alt="Glitter Georgette, the festive collection: a woman in a blush glitter scarf beside folded scarves" loading="lazy"></a>
+  <div class="lb" id="lb"><a class="lbs on" href="#fabrics" data-lf="plain-georgette" aria-label="Explore Plain Georgette"><img src="img/banners/plain-georgette.jpg" alt="Plain Georgette, the essential collection: soft georgette scarves in rose, sage, rust, cream, lilac, olive and navy draped over stone"></a><a class="lbs" href="#fabrics" data-lf="textured-georgette" aria-label="Explore Textured Georgette"><img src="img/banners/textured-georgette.jpg" alt="Textured Georgette, lightweight and crinkled: scarves in earthy shades on a brass rail" loading="lazy"></a><a class="lbs" href="#fabrics" data-lf="glitter-georgette" aria-label="Explore Glitter Georgette"><img src="img/banners/glitter-georgette.jpg" alt="Glitter Georgette, the festive collection: a woman in a blush glitter scarf beside folded scarves" loading="lazy"></a><a class="lbs" href="#fabrics" data-lf="lustre-steen-georgette" aria-label="Explore Lustre Steen Georgette"><img loading="lazy" src="img/banners/lustre-steen-georgette.jpg" alt="Lustre Steen Georgette, the luxury scarf collection: two women in cream-gold and emerald lustre scarves on a sunlit terrace" ></a>
     <button class="lbn prev" aria-label="Previous banner" data-lbm="-1">‹</button><button class="lbn next" aria-label="Next banner" data-lbm="1">›</button>
     <div class="lbd"><button aria-label="Show banner 1" aria-pressed="true" data-lb="0"></button><button aria-label="Show banner 2" aria-pressed="false" data-lb="1"></button><button aria-label="Show banner 3" aria-pressed="false" data-lb="2"></button><button aria-label="Show banner 4" aria-pressed="false" data-lb="3"></button></div>
   </div>
@@ -450,12 +459,12 @@ dialog .acts .btn{flex:1}
 
 <section id="collection" class="band">
   <div class="wrap">
-    <div class="head">
+    <div class="head chead">
       <div>
         <p class="eye">I &nbsp;·&nbsp; The Collection</p>
         <h2>Our Hijab Collection</h2>
         <div class="orn"><span>timeless colours</span></div>
-        <p class="lede">Discover timeless colours and effortless elegance. From everyday essentials to special occasion favourites, find the perfect hijab to match your style.</p>
+        <p class="lede">Discover timeless colours and effortless elegance. From everyday essentials to special occasion favourites, find the perfect scarf to match your style. Each card shows the scarf colour on our model.</p>
       </div>
       <div class="seg filters" id="flt"><button aria-pressed="true" data-f="all">All 14 shades</button><button aria-pressed="false" data-f="sig">Signature seven</button><button aria-pressed="false" data-f="new">More shades</button></div>
     </div>
@@ -645,7 +654,7 @@ $('#addCfg').onclick=()=>addItem({type:'h',c:st.c,f:st.f},st.q);
 let filt='all';
 function renderGrid(){
   const list=COLORS.filter(c=>filt==='all'||(filt==='sig'?c.sig:!c.sig));
-  $('#grid').innerHTML=list.map(c=>`<article class="card"><div class="ph"><img loading="lazy" src="img/${c.id}.jpg" alt="${c.n} hijab, rolled, beside a yellow gerbera and lavender">${c.sig?'<em>Signature</em>':''}</div>
+  $('#grid').innerHTML=list.map(c=>`<article class="card"><div class="ph look"><img loading="lazy" src="img/look/${c.id}.webp?v=5" alt="Model wearing a ${c.n} scarf with a black abaya"><span class="lthumb"><img loading="lazy" src="img/${c.id}.jpg" alt=""></span>${c.sig?'<em>Signature</em>':''}</div>
   <div class="bd"><div class="row"><h3>${c.n}</h3><span class="price" style="font-size:18px">${rs(550)}</span></div><div class="tg">${c.t}</div>
   <div class="acts"><button class="btn ghost" data-try="${c.id}">Try on</button><button class="btn cart" data-add="${c.id}"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Add to Cart</button></div></div></article>`).join('');
 }
@@ -922,7 +931,7 @@ function build(){
   const SPIN=Object.fromEntries(COLORS.map(c=>[c.id,4]));
   const LOCAL={},spinEl=$('#spin'),spinImg=$('#spinImg'),spinR=$('#spinR'),keep=[];let frames=null,fi=-1,spinKey='',dir=1;
   function setSpin(force){const k=st.c+(LOCAL[st.c]?'L':'');if(k===spinKey&&!force)return;spinKey=k;
-    const n=SPIN[st.c];frames=LOCAL[st.c]||(n?Array.from({length:n},(_,i)=>`360/${st.c}/${String(i+1).padStart(2,'0')}.webp?v=4`):null);fi=-1;
+    const n=SPIN[st.c];frames=LOCAL[st.c]||(n?Array.from({length:n},(_,i)=>`360/${st.c}/${String(i+1).padStart(2,'0')}.webp?v=5`):null);fi=-1;
     spinEl.classList.toggle('on',!!frames);fig.visible=!frames;spinEl.classList.add('swap');setTimeout(()=>spinEl.classList.remove('swap'),180);$('#cfg').classList.toggle('photo',!!frames);
     $('#mode').textContent=frames?'360° photos':'3D preview';$('#stC').textContent=byId(st.c).n;
     keep.length=0;if(frames){let c=0;const N=frames.length;$('#spinSt').textContent=`Loading 360° photos 0 of ${N}`;
