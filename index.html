@@ -653,8 +653,8 @@ $('#qp').onclick=()=>{st.q=Math.min(20,st.q+1);$('#qv').textContent=st.q};
 $('#addCfg').onclick=()=>addItem({type:'h',c:st.c,f:st.f},st.q);
 
 /* ---------- collection ---------- */
-// model photos per colour (onyx-plum keeps the studio render until a Dark Grey photo is ready)
-const LOOK2=new Set(['burgundy','blush','olive','ivory','navy','black','mocha','plum','white','emerald','deep-olive','charcoal','royal-purple']);
+// model photos per colour
+const LOOK2=new Set(['burgundy','blush','olive','ivory','navy','black','mocha','plum','white','emerald','deep-olive','charcoal','onyx-plum','royal-purple']);
 let filt='all';
 function renderGrid(){
   const list=COLORS.filter(c=>filt==='all'||(filt==='sig'?c.sig:!c.sig));
