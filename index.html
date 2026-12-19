@@ -654,7 +654,7 @@ $('#addCfg').onclick=()=>addItem({type:'h',c:st.c,f:st.f},st.q);
 let filt='all';
 function renderGrid(){
   const list=COLORS.filter(c=>filt==='all'||(filt==='sig'?c.sig:!c.sig));
-  $('#grid').innerHTML=list.map(c=>`<article class="card"><div class="ph look"><img loading="lazy" src="img/look/${c.id}.webp?v=5" alt="Model wearing a ${c.n} scarf with a black abaya"><span class="lthumb"><img loading="lazy" src="img/${c.id}.jpg" alt=""></span>${c.sig?'<em>Signature</em>':''}</div>
+  $('#grid').innerHTML=list.map(c=>`<article class="card"><div class="ph look"><img loading="lazy" src="img/look/${c.id}.webp?v=6" alt="Model wearing a ${c.n} scarf with a black abaya"><span class="lthumb"><img loading="lazy" src="img/${c.id}.jpg" alt=""></span>${c.sig?'<em>Signature</em>':''}</div>
   <div class="bd"><div class="row"><h3>${c.n}</h3><span class="price" style="font-size:18px">${rs(550)}</span></div><div class="tg">${c.t}</div>
   <div class="acts"><button class="btn ghost" data-try="${c.id}">Try on</button><button class="btn cart" data-add="${c.id}"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Add to Cart</button></div></div></article>`).join('');
 }
@@ -931,7 +931,7 @@ function build(){
   const SPIN=Object.fromEntries(COLORS.map(c=>[c.id,4]));
   const LOCAL={},spinEl=$('#spin'),spinImg=$('#spinImg'),spinR=$('#spinR'),keep=[];let frames=null,fi=-1,spinKey='',dir=1;
   function setSpin(force){const k=st.c+(LOCAL[st.c]?'L':'');if(k===spinKey&&!force)return;spinKey=k;
-    const n=SPIN[st.c];frames=LOCAL[st.c]||(n?Array.from({length:n},(_,i)=>`360/${st.c}/${String(i+1).padStart(2,'0')}.webp?v=5`):null);fi=-1;
+    const n=SPIN[st.c];frames=LOCAL[st.c]||(n?Array.from({length:n},(_,i)=>`360/${st.c}/${String(i+1).padStart(2,'0')}.webp?v=6`):null);fi=-1;
     spinEl.classList.toggle('on',!!frames);fig.visible=!frames;spinEl.classList.add('swap');setTimeout(()=>spinEl.classList.remove('swap'),180);$('#cfg').classList.toggle('photo',!!frames);
     $('#mode').textContent=frames?'360° photos':'3D preview';$('#stC').textContent=byId(st.c).n;
     keep.length=0;if(frames){let c=0;const N=frames.length;$('#spinSt').textContent=`Loading 360° photos 0 of ${N}`;
