@@ -193,6 +193,8 @@ nav a:hover{color:var(--gold2)}
 #collection .chead .lede{color:#e9dfd2}
 .card .ph.look{background:radial-gradient(ellipse 75% 65% at 50% 32%,#45362b,#1d1814 78%)}
 .card .ph.look>img{object-fit:contain;object-position:50% 100%;padding-top:14px}
+#grid .card .ph{aspect-ratio:360/498}
+.card .ph.look.own>img{object-fit:cover;object-position:50% 0;padding:0}
 .lthumb{position:absolute;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;overflow:hidden;border:1.5px solid var(--gold2);box-shadow:0 6px 16px rgba(0,0,0,.6);z-index:1}
 .card .ph .lthumb img{width:100%;height:100%;object-fit:cover;object-position:50% 72%;padding:0}
 
@@ -651,10 +653,12 @@ $('#qp').onclick=()=>{st.q=Math.min(20,st.q+1);$('#qv').textContent=st.q};
 $('#addCfg').onclick=()=>addItem({type:'h',c:st.c,f:st.f},st.q);
 
 /* ---------- collection ---------- */
+// model photos per colour (onyx-plum keeps the studio render until a Dark Grey photo is ready)
+const LOOK2=new Set(['burgundy','blush','olive','ivory','navy','black','mocha','plum','white','emerald','deep-olive','charcoal','royal-purple']);
 let filt='all';
 function renderGrid(){
   const list=COLORS.filter(c=>filt==='all'||(filt==='sig'?c.sig:!c.sig));
-  $('#grid').innerHTML=list.map(c=>`<article class="card"><div class="ph look"><img loading="lazy" src="img/look/${c.id}.webp?v=6" alt="Model wearing a ${c.n} scarf with a black abaya"><span class="lthumb"><img loading="lazy" src="img/${c.id}.jpg" alt=""></span>${c.sig?'<em>Signature</em>':''}</div>
+  $('#grid').innerHTML=list.map(c=>`<article class="card"><div class="ph look${LOOK2.has(c.id)?' own':''}">${LOOK2.has(c.id)?`<img loading="lazy" src="img/look2/${c.id}.jpg" alt="Model wearing a ${c.n} scarf with a black abaya, with the folded scarf shown in a circle">`:`<img loading="lazy" src="img/look/${c.id}.webp?v=6" alt="Model wearing a ${c.n} scarf with a black abaya"><span class="lthumb"><img loading="lazy" src="img/${c.id}.jpg" alt=""></span>`}${c.sig?'<em>Signature</em>':''}</div>
   <div class="bd"><div class="row"><h3>${c.n}</h3><span class="price" style="font-size:18px">${rs(550)}</span></div><div class="tg">${c.t}</div>
   <div class="acts"><button class="btn ghost" data-try="${c.id}">Try on</button><button class="btn cart" data-add="${c.id}"><svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h2l2.2 10.2a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg>Add to Cart</button></div></div></article>`).join('');
 }
