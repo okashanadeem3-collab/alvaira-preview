@@ -932,7 +932,7 @@ function build(){
   const SPIN=Object.fromEntries(COLORS.map(c=>[c.id,4]));
   const LOCAL={},spinEl=$('#spin'),spinImg=$('#spinImg'),spinR=$('#spinR'),keep=[];let frames=null,fi=-1,spinKey='',dir=1;
   function setSpin(force){const k=st.c+(LOCAL[st.c]?'L':'');if(k===spinKey&&!force)return;spinKey=k;
-    const n=SPIN[st.c];frames=LOCAL[st.c]||(n?Array.from({length:n},(_,i)=>`360/${st.c}/${String(i+1).padStart(2,'0')}.webp?v=8`):null);fi=-1;
+    const n=SPIN[st.c];frames=LOCAL[st.c]||(n?Array.from({length:n},(_,i)=>`360/${st.c}/${String(i+1).padStart(2,'0')}.webp?v=9`):null);fi=-1;
     spinEl.classList.toggle('on',!!frames);fig.visible=!frames;spinEl.classList.add('swap');setTimeout(()=>spinEl.classList.remove('swap'),180);$('#cfg').classList.toggle('photo',!!frames);
     $('#mode').textContent=frames?'360° photos':'3D preview';$('#stC').textContent=byId(st.c).n;
     keep.length=0;if(frames){let c=0;const N=frames.length;$('#spinSt').textContent=`Loading 360° photos 0 of ${N}`;
